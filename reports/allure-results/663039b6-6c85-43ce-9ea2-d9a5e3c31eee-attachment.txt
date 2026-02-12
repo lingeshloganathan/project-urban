@@ -1,0 +1,1 @@
+WARNING 2026-02-06 10:24:55,178 log Forbidden: /api/v1/professionals/me/

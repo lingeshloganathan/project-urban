@@ -1,0 +1,1 @@
+WARNING 2026-02-06 10:08:47,161 log Unauthorized: /api/v1/users/me/

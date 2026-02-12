@@ -1,0 +1,1 @@
+WARNING 2026-02-06 10:25:10,178 log Forbidden: /api/v1/professionals/admin/all/

@@ -1,0 +1,2 @@
+WARNING 2026-02-06 10:16:38,543 signals Could not send notification (broker unavailable): [WinError 10061] No connection could be made because the target machine actively refused it
+WARNING 2026-02-06 10:16:42,616 signals Could not send notification (broker unavailable): [WinError 10061] No connection could be made because the target machine actively refused it

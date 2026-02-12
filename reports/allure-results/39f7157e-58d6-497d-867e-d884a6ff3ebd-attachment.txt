@@ -1,0 +1,54 @@
+DEBUG 2026-02-06 10:23:14,235 functional 
+def chord(self, header, body, partial_args=0, interval=1, countdown=2, max_retries=3, eager=4, **kwargs):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,245 functional 
+def send_booking_notification(booking_id, notification_type):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,247 functional 
+def chunks(task, it, n):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,253 functional 
+def unlock_chord(self, group_id, callback, interval=0, max_retries=1, result=2, Result=3, GroupResult=4, result_from_tuple=5, **kwargs):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,254 functional 
+def group(self, tasks, result, group_id, partial_args, add_to_parent=0):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,256 functional 
+def xmap(task, it):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,257 functional 
+def backend_cleanup():
+    return 1
+
+DEBUG 2026-02-06 10:23:14,257 functional 
+def chain(*args, **kwargs):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,258 functional 
+def xstarmap(task, it):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,260 functional 
+def accumulate(self, *args, **kwargs):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,260 functional 
+def send_bulk_notification(user_ids, title, message, notification_type=0, data=1):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,261 functional 
+def send_review_notification(review_id):
+    return 1
+
+DEBUG 2026-02-06 10:23:14,262 functional 
+def send_payment_notification(payment_id, notification_type):
+    return 1
+
+WARNING 2026-02-06 10:23:14,289 connection No hostname was supplied. Reverting to default 'localhost'
+WARNING 2026-02-06 10:23:18,413 signals Could not send notification (broker unavailable): [WinError 10061] No connection could be made because the target machine actively refused it

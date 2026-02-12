@@ -1,0 +1,8 @@
+Operations to perform:
+  Synchronize unmigrated apps: core, corsheaders, django_filters, messages, rest_framework, rest_framework_simplejwt, staticfiles
+  Apply all migrations: accounts, admin, auth, bookings, contenttypes, notifications, payments, reviews, services, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
