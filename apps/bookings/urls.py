@@ -13,6 +13,7 @@ from .views import (
     RejectJobView,
     StartJobView,
     CompleteJobView,
+    AdminBookingListView,
 )
 
 urlpatterns = [
@@ -29,4 +30,7 @@ urlpatterns = [
     path('professional/requests/<uuid:pk>/reject/', RejectJobView.as_view(), name='reject-job'),
     path('professional/jobs/<uuid:pk>/start/', StartJobView.as_view(), name='start-job'),
     path('professional/jobs/<uuid:pk>/complete/', CompleteJobView.as_view(), name='complete-job'),
+
+    # Admin endpoints
+    path('admin/all/', AdminBookingListView.as_view(), name='admin-bookings'),
 ]

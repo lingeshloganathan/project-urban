@@ -16,6 +16,10 @@ class CategoryAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('name',)}
     ordering = ['display_order', 'name']
 
+    @admin.display(description='Services')
+    def service_count(self, obj):
+        return obj.services.filter(is_active=True).count()
+
 
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):

@@ -1,9 +1,7 @@
-"""
-Views for the services app.
-"""
 from rest_framework import generics, permissions, filters, status
 from rest_framework.response import Response
 from django_filters.rest_framework import DjangoFilterBackend
+from django.db.models import Count, Q
 
 from apps.core.permissions import IsAdmin
 from .models import Category, Service
@@ -18,37 +16,38 @@ from .serializers import (
 
 
 class CategoryListView(generics.ListAPIView):
-    """List all active categories."""
-    queryset = Category.objects.filter(is_active=True)
+    """List all active categories. Accessible by both users and admins."""
     serializer_class = CategoryListSerializer
     permission_classes = [permissions.AllowAny]
+    pagination_class = None  # Return all categories without pagination
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'description']
     ordering_fields = ['display_order', 'name', 'created_at']
     ordering = ['display_order', 'name']
 
-    def list(self, request, *args, **kwargs):
-        queryset = self.filter_queryset(self.get_queryset())
-        
-        # Separate featured categories
-        featured = queryset.filter(is_featured=True)
-        regular = queryset.filter(is_featured=False)
-        
-        return super().list(request, *args, **kwargs)
+    def get_queryset(self):
+        return Category.objects.filter(
+            is_active=True
+        ).annotate(
+            service_count=Count('services', filter=Q(services__is_active=True))
+        )
 
 
 class CategoryDetailView(generics.RetrieveAPIView):
     """Get category details with its services."""
-    queryset = Category.objects.filter(is_active=True)
+    queryset = Category.objects.filter(is_active=True).annotate(
+        service_count=Count('services', filter=Q(services__is_active=True))
+    )
     serializer_class = CategoryDetailSerializer
     permission_classes = [permissions.AllowAny]
 
-    def get_queryset(self):
-        queryset = super().get_queryset()
-        # Prefetch active services
-        return queryset.prefetch_related(
-            'services'
-        )
+    def get_object(self):
+        queryset = self.get_queryset().prefetch_related('services')
+        slug = self.kwargs.get('slug')
+        if slug:
+            from django.shortcuts import get_object_or_404
+            return get_object_or_404(queryset, slug=slug)
+        return super().get_object()
 
 
 class ServiceListView(generics.ListAPIView):
@@ -79,11 +78,17 @@ class FeaturedServicesView(generics.ListAPIView):
 
 
 class FeaturedCategoriesView(generics.ListAPIView):
-    """List featured categories."""
-    queryset = Category.objects.filter(is_active=True, is_featured=True)
+    """List featured categories that have at least one active service."""
     serializer_class = CategoryListSerializer
     permission_classes = [permissions.AllowAny]
     pagination_class = None  # Return all featured categories
+
+    def get_queryset(self):
+        return Category.objects.filter(
+            is_active=True, is_featured=True
+        ).annotate(
+            service_count=Count('services', filter=Q(services__is_active=True))
+        ).filter(service_count__gt=0)
 
 
 class ServicesByCategoryView(generics.ListAPIView):
@@ -101,6 +106,7 @@ class ServicesByCategoryView(generics.ListAPIView):
 
 
 # ============== Admin Views ==============
+
 
 class CategoryCreateView(generics.CreateAPIView):
     """Create a new category (Admin only)."""

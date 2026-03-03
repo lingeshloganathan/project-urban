@@ -75,6 +75,14 @@ class User(AbstractUser):
     
     # Profile fields
     full_name = models.CharField(max_length=255, blank=True)
+    
+    GENDER_CHOICES = [
+        ('male', 'Male'),
+        ('female', 'Female'),
+        ('other', 'Other'),
+    ]
+    gender = models.CharField(max_length=10, choices=GENDER_CHOICES, blank=True, null=True)
+    
     profile_image = models.ImageField(upload_to='profiles/', blank=True, null=True)
     
     # Phone verification

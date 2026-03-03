@@ -13,6 +13,8 @@ from apps.accounts.views import (
     OTPVerifyView,
     ChangePasswordView,
     CurrentUserView,
+    AdminStatsView,
+    AdminUserListView,
 )
 
 urlpatterns = [
@@ -36,4 +38,8 @@ urlpatterns = [
 
     # Profile
     path('profile/', CurrentUserView.as_view(), name='profile'),
+
+    # Admin
+    path('admin/stats/', AdminStatsView.as_view(), name='admin-stats'),
+    path('admin/users/', AdminUserListView.as_view(), name='admin-users'),
 ]

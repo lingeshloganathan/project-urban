@@ -1,0 +1,197 @@
+/* ===== Category Detail Page ===== */
+.category-detail-page {
+    min-height: 100vh;
+    background: var(--bg-secondary);
+}
+
+/* Header */
+.cat-detail-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: var(--spacing-8) 0;
+    color: #fff;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    margin-bottom: var(--spacing-5);
+    transition: color var(--transition-smooth);
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+.cat-header-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6);
+}
+
+.cat-header-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cat-header-icon img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.cat-emoji {
+    font-size: 2.5rem;
+}
+
+.cat-header-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--fw-bold);
+    margin-bottom: var(--spacing-2);
+}
+
+.cat-header-desc {
+    font-size: var(--text-base);
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--spacing-2);
+    max-width: 600px;
+}
+
+.cat-service-count {
+    font-size: var(--text-sm);
+    background: rgba(255, 255, 255, 0.2);
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--radius-full);
+}
+
+/* Services Section */
+.cat-services-section {
+    padding: var(--spacing-8) 0;
+}
+
+.cat-section-title {
+    font-size: var(--text-xl);
+    font-weight: var(--fw-bold);
+    margin-bottom: var(--spacing-6);
+    color: var(--text-primary);
+}
+
+.cat-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-5);
+}
+
+/* Service Card */
+.cat-service-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-smooth);
+}
+
+.cat-service-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+.cat-service-image {
+    height: 140px;
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cat-service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-placeholder-icon {
+    font-size: 2.5rem;
+}
+
+.cat-service-body {
+    padding: var(--spacing-4);
+}
+
+.cat-service-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-2);
+}
+
+.cat-service-name {
+    font-size: var(--text-lg);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-2);
+}
+
+.cat-service-desc {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-3);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cat-service-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-4);
+}
+
+.cat-service-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--spacing-3);
+    border-top: 1px solid var(--border-light);
+}
+
+.cat-service-price {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.cat-service-actions {
+    display: flex;
+    gap: var(--spacing-2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cat-header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cat-services-grid {
+        grid-template-columns: 1fr;
+    }
+}

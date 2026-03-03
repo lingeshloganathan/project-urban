@@ -504,3 +504,79 @@ class ChangePasswordView(APIView):
             'success': True,
             'message': 'Password changed successfully'
         })
+
+
+class AdminStatsView(APIView):
+    """Admin dashboard statistics — counts of users, professionals, services, categories."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        if not request.user.role == 'admin':
+            return Response({'success': False, 'error': 'Admin only'}, status=status.HTTP_403_FORBIDDEN)
+
+        from apps.services.models import Category, Service
+
+        total_users = User.objects.filter(role='user').count()
+        total_professionals = User.objects.filter(role='professional').count()
+        total_services = Service.objects.count()
+        total_categories = Category.objects.count()
+        total_bookings = 0
+        try:
+            from apps.bookings.models import Booking
+            total_bookings = Booking.objects.count()
+        except Exception:
+            pass
+
+        return Response({
+            'success': True,
+            'data': {
+                'total_users': total_users,
+                'total_professionals': total_professionals,
+                'total_services': total_services,
+                'total_categories': total_categories,
+                'total_bookings': total_bookings,
+            }
+        })
+
+
+class AdminUserListView(APIView):
+    """List all users with details and gender counts (Admin only)."""
+    from apps.core.permissions import IsAdmin
+    permission_classes = [permissions.IsAuthenticated, IsAdmin]
+
+    def get(self, request):
+        users = User.objects.filter(role='user').order_by('-created_at')
+
+        # Gender counts
+        male_count = users.filter(gender='male').count()
+        female_count = users.filter(gender='female').count()
+        other_count = users.filter(gender='other').count()
+        not_specified = users.filter(gender__isnull=True).count() + users.filter(gender='').count()
+
+        # Serialize user data
+        user_list = []
+        for u in users:
+            user_list.append({
+                'id': str(u.id),
+                'phone': u.phone,
+                'full_name': u.full_name or '',
+                'email': u.email or '',
+                'gender': u.gender or 'Not specified',
+                'is_active': u.is_active,
+                'is_phone_verified': u.is_phone_verified,
+                'created_at': u.created_at.strftime('%Y-%m-%d %H:%M'),
+            })
+
+        return Response({
+            'success': True,
+            'data': {
+                'users': user_list,
+                'total': users.count(),
+                'gender_counts': {
+                    'male': male_count,
+                    'female': female_count,
+                    'other': other_count,
+                    'not_specified': not_specified,
+                }
+            }
+        })

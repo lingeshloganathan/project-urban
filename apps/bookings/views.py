@@ -131,14 +131,23 @@ class BookingCancelView(APIView):
 # ============== Professional Views ==============
 
 class ProfessionalJobRequestsView(generics.ListAPIView):
-    """List all pending, searching, and cancelled bookings for the professional."""
+    """List all pending, searching, and cancelled bookings for the professional.
+    Excludes bookings that this professional has already rejected."""
     serializer_class = BookingDetailSerializer
     permission_classes = [permissions.IsAuthenticated, IsProfessional]
 
     def get_queryset(self):
-        return Booking.objects.filter(
+        professional = getattr(self.request.user, 'professional_profile', None)
+        queryset = Booking.objects.filter(
             status__in=['pending', 'searching', 'cancelled']
-        ).select_related('service', 'service__category', 'user').order_by('-created_at')
+        )
+        # Hide bookings this professional already rejected
+        if professional:
+            queryset = queryset.exclude(
+                assignments__professional=professional,
+                assignments__status='rejected'
+            )
+        return queryset.select_related('service', 'service__category', 'user').order_by('-created_at')
 
 
 class ProfessionalJobsView(generics.ListAPIView):
@@ -150,7 +159,10 @@ class ProfessionalJobsView(generics.ListAPIView):
     ordering = ['-scheduled_at']
 
     def get_queryset(self):
-        professional = self.request.user.professional_profile
+        professional = getattr(self.request.user, 'professional_profile', None)
+        if not professional:
+            return Booking.objects.none()
+            
         return Booking.objects.filter(
             professional=professional
         ).exclude(
@@ -280,4 +292,45 @@ class CompleteJobView(APIView):
             'success': True,
             'message': 'Job completed successfully',
             'data': ProfessionalJobListSerializer(booking).data
+        })
+
+
+class AdminBookingListView(APIView):
+    """List all bookings with details (Admin only)."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        if not request.user.role == 'admin':
+            return Response({'success': False, 'error': 'Admin only'}, status=status.HTTP_403_FORBIDDEN)
+
+        bookings = Booking.objects.all().select_related('user', 'service', 'professional__user').order_by('-created_at')
+
+        # Status counts
+        status_counts = {}
+        for choice in Booking.STATUS_CHOICES:
+            status_counts[choice[0]] = bookings.filter(status=choice[0]).count()
+
+        booking_list = []
+        for b in bookings:
+            booking_list.append({
+                'id': str(b.id),
+                'booking_id': b.booking_id,
+                'customer_name': b.user.full_name or b.user.phone,
+                'customer_phone': b.user.phone,
+                'service_name': b.service.name if b.service else '',
+                'professional_name': (b.professional.user.full_name or b.professional.user.phone) if b.professional and b.professional.user else '—',
+                'status': b.status,
+                'scheduled_at': b.scheduled_at.strftime('%Y-%m-%d %H:%M') if b.scheduled_at else '',
+                'total_amount': str(b.total_amount),
+                'city': b.city or '',
+                'created_at': b.created_at.strftime('%Y-%m-%d %H:%M'),
+            })
+
+        return Response({
+            'success': True,
+            'data': {
+                'bookings': booking_list,
+                'total': bookings.count(),
+                'status_counts': status_counts,
+            }
         })

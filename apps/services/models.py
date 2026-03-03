@@ -41,9 +41,6 @@ class Category(models.Model):
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
 
-    @property
-    def service_count(self):
-        return self.services.filter(is_active=True).count()
 
 
 class Service(models.Model):

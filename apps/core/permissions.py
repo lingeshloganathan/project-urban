@@ -65,6 +65,20 @@ class IsOwnerOrAdmin(BasePermission):
         return obj == request.user
 
 
+class IsUserOrAdmin(BasePermission):
+    """
+    Allows access to both users and admins.
+    """
+    message = "You must be a registered user or admin."
+
+    def has_permission(self, request, view):
+        return (
+            request.user and 
+            request.user.is_authenticated and 
+            request.user.role in ['user', 'admin']
+        )
+
+
 class IsUserOrProfessional(BasePermission):
     """
     Allows access to both users and professionals.

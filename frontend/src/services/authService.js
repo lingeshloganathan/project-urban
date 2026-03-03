@@ -65,6 +65,30 @@ export const authService = {
         const response = await api.post('/auth/password/change/', passwordData);
         return response.data;
     },
+
+    // Admin: Get dashboard stats
+    getAdminStats: async () => {
+        const response = await api.get('/auth/admin/stats/');
+        return response.data;
+    },
+
+    // Admin: Get all users
+    getAdminUsers: async () => {
+        const response = await api.get('/auth/admin/users/');
+        return response.data;
+    },
+
+    // Admin: Get all professionals
+    getAdminProfessionals: async () => {
+        const response = await api.get('/professionals/admin/all/');
+        return response.data;
+    },
+
+    // Admin: Get all bookings
+    getAdminBookings: async () => {
+        const response = await api.get('/bookings/admin/all/');
+        return response.data;
+    },
 };
 
 export default authService;

@@ -1,9 +1,15 @@
 import api from './api';
 
 export const bookingService = {
+    // Create new booking
+    createBooking: async (bookingData) => {
+        const response = await api.post('/bookings/create', bookingData);
+        return response.data;
+    },
+
     // Get user's bookings
     getMyBookings: async (params = {}) => {
-        const response = await api.get('/bookings/', { params });
+        const response = await api.get('/bookings/my/', { params });
         return response.data;
     },
 
@@ -13,39 +19,45 @@ export const bookingService = {
         return response.data;
     },
 
-    // Create new booking
-    createBooking: async (bookingData) => {
-        const response = await api.post('/bookings/', bookingData);
-        return response.data;
-    },
-
     // Cancel booking
     cancelBooking: async (id, reason = '') => {
         const response = await api.post(`/bookings/${id}/cancel/`, { reason });
         return response.data;
     },
 
-    // Get professional's jobs
+    // Professional: Get job requests (pending)
+    getProfessionalRequests: async (params = {}) => {
+        const response = await api.get('/bookings/professional/requests/', { params });
+        return response.data;
+    },
+
+    // Professional: Get active jobs (accepted/in_progress)
     getProfessionalJobs: async (params = {}) => {
         const response = await api.get('/bookings/professional/jobs/', { params });
         return response.data;
     },
 
-    // Accept job (professional)
+    // Professional: Accept job request
     acceptJob: async (id) => {
-        const response = await api.post(`/bookings/${id}/accept/`);
+        const response = await api.post(`/bookings/professional/requests/${id}/accept/`);
         return response.data;
     },
 
-    // Start job (professional)
+    // Professional: Reject job request
+    rejectJob: async (id, reason = '') => {
+        const response = await api.post(`/bookings/professional/requests/${id}/reject/`, { reason });
+        return response.data;
+    },
+
+    // Professional: Start job
     startJob: async (id) => {
-        const response = await api.post(`/bookings/${id}/start/`);
+        const response = await api.post(`/bookings/professional/jobs/${id}/start/`);
         return response.data;
     },
 
-    // Complete job (professional)
+    // Professional: Complete job
     completeJob: async (id, otp) => {
-        const response = await api.post(`/bookings/${id}/complete/`, { otp });
+        const response = await api.post(`/bookings/professional/jobs/${id}/complete/`, { otp });
         return response.data;
     },
 };

@@ -24,6 +24,7 @@ urlpatterns = [
     path('categories/', CategoryListView.as_view(), name='category-list'),
     path('categories/featured/', FeaturedCategoriesView.as_view(), name='featured-categories'),
     path('categories/<uuid:pk>/', CategoryDetailView.as_view(), name='category-detail'),
+    path('categories/slug/<slug:slug>/', CategoryDetailView.as_view(), name='category-detail-slug'),
     path('categories/<uuid:category_id>/services/', ServicesByCategoryView.as_view(), name='services-by-category'),
     
     # Services
